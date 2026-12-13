@@ -41,7 +41,6 @@ st.markdown("""
     padding-bottom: 3rem;
 }
 
-/* Main heading */
 h1 {
     color: #183D2B !important;
     font-weight: 850 !important;
@@ -51,20 +50,17 @@ h2, h3, h4 {
     color: #183D2B !important;
 }
 
-/* Normal text */
 .stApp p,
 .stApp label,
 .stApp li {
     color: #24352D !important;
 }
 
-/* Slogan */
 div[data-testid="stCaptionContainer"] p {
     color: #52665A !important;
     font-weight: 600 !important;
 }
 
-/* Information panel */
 .dashboard-note {
     background-color: #E5EEE5;
     border-left: 5px solid #52775C;
@@ -74,13 +70,11 @@ div[data-testid="stCaptionContainer"] p {
     color: #24352D !important;
 }
 
-/* Preference headings */
 div[data-testid="stWidgetLabel"] p {
     color: #24352D !important;
     font-weight: 650 !important;
 }
 
-/* Dropdown boxes */
 div[data-baseweb="select"] > div {
     background-color: #2B2926 !important;
     border: 1px solid #77736C !important;
@@ -93,7 +87,6 @@ div[data-baseweb="select"] span {
     -webkit-text-fill-color: #FFFFFF !important;
 }
 
-/* Dropdown menu */
 div[data-baseweb="popover"],
 div[data-baseweb="popover"] ul,
 div[data-baseweb="menu"],
@@ -114,7 +107,6 @@ li[role="option"]:hover {
     background-color: #E5EEE5 !important;
 }
 
-/* Calorie input */
 div[data-testid="stNumberInput"] {
     background: transparent !important;
     border: none !important;
@@ -141,7 +133,6 @@ div[data-testid="stNumberInput"] button svg {
     stroke: #FFFFFF !important;
 }
 
-/* CSV uploader - corrected visibility */
 div[data-testid="stFileUploader"] {
     background-color: #FFFFFF !important;
     border: 2px solid #B8CDBB !important;
@@ -175,7 +166,6 @@ div[data-testid="stFileUploader"] button span {
     -webkit-text-fill-color: #FFFFFF !important;
 }
 
-/* Success message - corrected visibility */
 div[data-testid="stAlert"] {
     background-color: #E5EEE5 !important;
     border: 1px solid #A9C4AD !important;
@@ -196,7 +186,6 @@ div[data-testid="stAlert"] svg {
     color: #52775C !important;
 }
 
-/* Buttons */
 .stButton > button,
 .stDownloadButton > button {
     background-color: #A95732 !important;
@@ -212,7 +201,6 @@ div[data-testid="stAlert"] svg {
     -webkit-text-fill-color: #FFFFFF !important;
 }
 
-/* Meal cards */
 .meal-card {
     background-color: #FFFFFF;
     border: 1px solid #D2DED3;
@@ -235,7 +223,6 @@ div[data-testid="stAlert"] svg {
     color: #405348 !important;
 }
 
-/* Tables */
 div[data-testid="stDataFrame"],
 div[data-testid="stTable"] {
     background-color: #FFFFFF !important;
@@ -243,7 +230,6 @@ div[data-testid="stTable"] {
     border-radius: 10px !important;
 }
 
-/* Expanders */
 div[data-testid="stExpander"] {
     background-color: #FFFFFF !important;
     border: 1px solid #D2DED3 !important;
@@ -255,7 +241,6 @@ div[data-testid="stExpander"] summary * {
     color: #24352D !important;
 }
 
-/* Metric cards */
 div[data-testid="stMetric"] {
     background-color: #FFFFFF !important;
     border: 1px solid #D2DED3 !important;
@@ -270,13 +255,10 @@ div[data-testid="stMetricValue"] * {
     -webkit-text-fill-color: #183D2B !important;
 }
 
-/* Divider */
 hr {
     border-color: #D2DED3 !important;
 }
 
-
-/* Clearly visible recipe-count and plan-success messages */
 .custom-success-message {
     display: block !important;
     background-color: #DCEBDD !important;
@@ -292,7 +274,6 @@ hr {
     opacity: 1 !important;
 }
 
-/* Clearly visible preparation tips */
 .preparation-tip-box {
     display: block !important;
     background-color: #FFF0D9 !important;
@@ -463,7 +444,9 @@ if recipes.empty:
 # =====================================================
 
 with st.expander("📂 View Recipe Dataset"):
-    st.write(f"Total recipes: {len(recipes)}")
+    total_recipes = recipes["recipe_id"].count()
+    st.write(f"Total recipes: {total_recipes}")
+
     st.dataframe(
         recipes,
         use_container_width=True,
@@ -517,7 +500,7 @@ with col3:
 
 
 # =====================================================
-# 10. FILTER RECIPES
+# 10. FILTER RECIPES - CORRECTED
 # =====================================================
 
 diet_recipes = recipes[
@@ -545,16 +528,22 @@ else:
             selected_cuisine["meal_type"] == meal
         ]
 
-        if not meal_recipes.empty:
-            recipe_groups.append(meal_recipes)
+        # At least two recipes are needed for consecutive-day variety
+        if meal_recipes["recipe_id"].nunique() < 2:
 
-        else:
             other_recipes = diet_recipes[
-                diet_recipes["meal_type"] == meal
+                (diet_recipes["meal_type"] == meal) &
+                (diet_recipes["cuisine"] != cuisine.lower())
             ]
 
-            recipe_groups.append(other_recipes)
+            meal_recipes = pd.concat(
+                [meal_recipes, other_recipes],
+                ignore_index=True
+            ).drop_duplicates(subset=["recipe_id"])
+
             fallback_meals.append(meal.title())
+
+        recipe_groups.append(meal_recipes)
 
     filtered_recipes = pd.concat(
         recipe_groups,
@@ -563,30 +552,33 @@ else:
 
     if fallback_meals:
         st.warning(
-            "No recipes in the selected cuisine for "
-            + ", ".join(fallback_meals)
-            + ". Available alternatives from other cuisines are included."
+            "Additional recipes from other cuisines have been included "
+            "for variety in: " + ", ".join(fallback_meals) + "."
         )
 
 
 # =====================================================
-# 11. CHECK AVAILABILITY
+# 11. CHECK AVAILABILITY - CORRECTED
 # =====================================================
 
 for meal in ["breakfast", "lunch", "dinner"]:
 
-    count = len(
-        filtered_recipes[
-            filtered_recipes["meal_type"] == meal
-        ]
-    )
+    count = filtered_recipes.loc[
+        filtered_recipes["meal_type"] == meal,
+        "recipe_id"
+    ].nunique()
 
-    if count == 0:
-        st.error(f"No {meal} recipes are available.")
+    if count < 2:
+        st.error(
+            f"At least 2 different {meal} recipes are required "
+            "to generate a seven-day plan without consecutive-day repetition."
+        )
         st.stop()
 
+total_filtered_recipes = filtered_recipes["recipe_id"].nunique()
+
 st.markdown(
-    f'<div class="custom-success-message">✓ {len(filtered_recipes)} recipes available for your selection.</div>',
+    f'<div class="custom-success-message">✓ {total_filtered_recipes} recipes available for your selection.</div>',
     unsafe_allow_html=True
 )
 
@@ -701,6 +693,9 @@ def validate_plan(plan_data, recipe_lookup, selected_diet, daily_limit):
 
     for day_index, day in enumerate(plan_data):
 
+        if not isinstance(day, dict):
+            raise ValueError("Each day must be a valid JSON object.")
+
         current_day = {
             "day": str(day.get("day", f"Day {day_index + 1}")),
             "prep_tip": str(
@@ -708,7 +703,7 @@ def validate_plan(plan_data, recipe_lookup, selected_diet, daily_limit):
             )
         }
 
-        daily_calories = 0
+        meal_calorie_values = []
         current_day_ids = set()
 
         for meal in ["breakfast", "lunch", "dinner"]:
@@ -721,6 +716,11 @@ def validate_plan(plan_data, recipe_lookup, selected_diet, daily_limit):
             if recipe_id in previous_day_ids:
                 raise ValueError(
                     f"Recipe {recipe_id} was repeated from the previous day."
+                )
+
+            if recipe_id in current_day_ids:
+                raise ValueError(
+                    f"Recipe {recipe_id} was repeated within the same day."
                 )
 
             current_day_ids.add(recipe_id)
@@ -759,7 +759,12 @@ def validate_plan(plan_data, recipe_lookup, selected_diet, daily_limit):
                     )
 
             current_day[meal] = recipe_id
-            daily_calories += float(recipe["calories"])
+            meal_calorie_values.append(float(recipe["calories"]))
+
+        daily_calories = pd.Series(
+            meal_calorie_values,
+            dtype="float64"
+        ).sum()
 
         if daily_calories > daily_limit:
             raise ValueError(
@@ -774,7 +779,7 @@ def validate_plan(plan_data, recipe_lookup, selected_diet, daily_limit):
 
 
 # =====================================================
-# 15. FALLBACK PLAN
+# 15. FALLBACK PLAN - BACKTRACKING CORRECTION
 # =====================================================
 
 def build_fallback_plan(recipe_table, daily_limit):
@@ -795,50 +800,119 @@ def build_fallback_plan(recipe_table, daily_limit):
 
     for b, l, d in product(breakfast, lunch, dinner):
 
-        total = (
-            float(b["calories"])
-            + float(l["calories"])
-            + float(d["calories"])
-        )
+        total = pd.Series(
+            [
+                float(b["calories"]),
+                float(l["calories"]),
+                float(d["calories"])
+            ],
+            dtype="float64"
+        ).sum()
 
         if total <= daily_limit:
-            valid_combinations.append((b, l, d, total))
+
+            recipe_ids = (
+                str(b["recipe_id"]),
+                str(l["recipe_id"]),
+                str(d["recipe_id"])
+            )
+
+            valid_combinations.append(
+                (b, l, d, total, recipe_ids)
+            )
 
     if not valid_combinations:
-        minimum = (
-            min(float(x["calories"]) for x in breakfast)
-            + min(float(x["calories"]) for x in lunch)
-            + min(float(x["calories"]) for x in dinner)
-        )
+
+        minimum = pd.Series([
+            pd.Series(
+                [float(x["calories"]) for x in breakfast],
+                dtype="float64"
+            ).min(),
+
+            pd.Series(
+                [float(x["calories"]) for x in lunch],
+                dtype="float64"
+            ).min(),
+
+            pd.Series(
+                [float(x["calories"]) for x in dinner],
+                dtype="float64"
+            ).min()
+        ]).sum()
 
         raise ValueError(
             f"No combination fits the {daily_limit} calorie limit. "
-            f"The lowest available combination is {int(minimum)} calories."
+            f"The lowest available combination is "
+            f"{int(minimum)} calories."
         )
 
-    valid_combinations.sort(key=lambda item: item[3])
+    valid_combinations.sort(
+        key=lambda item: item[3]
+    )
 
     day_names = [
         "Monday", "Tuesday", "Wednesday",
         "Thursday", "Friday", "Saturday", "Sunday"
     ]
 
-    plan = []
+    failed_states = set()
 
-    for index, day_name in enumerate(day_names):
+    def find_week(day_index, previous_day_ids):
 
-        b, l, d, total = valid_combinations[
-            index % len(valid_combinations)
-        ]
+        if day_index == 7:
+            return []
 
-        plan.append({
-            "day": day_name,
-            "breakfast": str(b["recipe_id"]),
-            "lunch": str(l["recipe_id"]),
-            "dinner": str(d["recipe_id"]),
-            "prep_tip": "Prepare ingredients in advance to save time.",
-            "total_calories": int(round(total))
-        })
+        state = (
+            day_index,
+            tuple(sorted(previous_day_ids))
+        )
+
+        if state in failed_states:
+            return None
+
+        for combination in valid_combinations:
+
+            b, l, d, total, recipe_ids = combination
+
+            current_day_ids = set(recipe_ids)
+
+            if not current_day_ids.isdisjoint(previous_day_ids):
+                continue
+
+            remaining_days = find_week(
+                day_index + 1,
+                current_day_ids
+            )
+
+            if remaining_days is not None:
+
+                current_day = {
+                    "day": day_names[day_index],
+                    "breakfast": recipe_ids[0],
+                    "lunch": recipe_ids[1],
+                    "dinner": recipe_ids[2],
+                    "prep_tip": (
+                        "Prepare ingredients in advance "
+                        "to save time."
+                    ),
+                    "total_calories": int(round(total))
+                }
+
+                return [current_day] + remaining_days
+
+        failed_states.add(state)
+
+        return None
+
+    plan = find_week(0, set())
+
+    if plan is None:
+
+        raise ValueError(
+            "The available recipes cannot form a seven-day plan "
+            "without repeating recipes on consecutive days. "
+            "Please upload more recipes."
+        )
 
     return plan
 
@@ -890,7 +964,7 @@ if st.button(
 
     recipe_columns = [
         "recipe_id", "recipe_name", "meal_type", "diet",
-        "calories", "ingredients", "prep_minutes", "cuisine"
+        "calories"
     ]
 
     recipe_data = filtered_recipes[
@@ -923,16 +997,20 @@ RULES:
 7. Do not repeat any recipe on consecutive days.
 8. Do not invent recipe IDs.
 9. Add one short preparation tip per day.
-10. Return valid JSON only.
+10. Return valid JSON only, without Markdown code fences or explanations.
+11. Before returning, verify that all 21 recipe IDs exist in the dataset.
+12. Do not repeat a recipe within the same day or on consecutive days.
+13. Ensure exactly seven day objects, each containing three meals and one preparation tip.
+14. Return recipe IDs as numbers, not strings.
 
 FORMAT:
 {{
     "days": [
         {{
             "day": "Monday",
-            "breakfast": "recipe_id",
-            "lunch": "recipe_id",
-            "dinner": "recipe_id",
+            "breakfast":1,
+            "lunch": 10,
+            "dinner": 41,
             "prep_tip": "Preparation tip"
         }}
     ]
@@ -1065,6 +1143,7 @@ Please correct the plan and return valid JSON only.
             f'<div class="preparation-tip-box">💡 <strong>Preparation Tip:</strong> {html.escape(str(day["prep_tip"]))}</div>',
             unsafe_allow_html=True
         )
+
         st.divider()
 
     # =================================================

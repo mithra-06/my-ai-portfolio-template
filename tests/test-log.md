@@ -13,12 +13,33 @@
 | 9 | Set calorie limit to 1500 | Generate valid meal plan | Generated successfully | PASS |
 | 10 | Upload CSV with missing ingredients | Handle empty ingredients without crashing | Plan and grocery list generated | PASS |
 | 11 | Check consecutive-day recipe repetition | No recipe should repeat on consecutive days | No consecutive-day repeats found | PASS |
+## Additional Tests
+| 12 | Veg + South Indian | Generate a valid 7-day meal plan | Generated successfully | PASS |
+| 13 | Vegan + Chinese | Generate a valid 7-day meal plan | Generated successfully | PASS |
+| 14 | Non-veg + Any cuisine | Generate a valid 7-day meal plan | Generated successfully | PASS |
+| 15 | Improved prompt and retesting | Generate a valid 7-day meal plan | Generated successfully | PASS |
+
+## Additional Observation
+
+- Improved the AI prompt with stricter JSON output requirements.
+- Added checks for valid recipe IDs, meal types, diet preferences and consecutive-day repetition.
+- Updated the JSON format to use numeric recipe IDs.
+- Retested the application successfully after the prompt improvement.
+
+## Conclusion
+
+The application successfully passed all 15 functional tests. Weekly meal generation, diet and cuisine selection, calorie validation, recipe variety, grocery list generation, CSV download and improved prompt validation worked as expected.
+
 ## Observations
 - Diet and cuisine selection worked successfully.
 - Weekly meal plans were generated.
 - Grocery list generation and CSV download worked.
 - Low calorie limit validation displayed an appropriate error.
 - Missing ingredient information did not crash the application.
+- Improved the AI prompt with stricter JSON output requirements.
+- Added checks for valid recipe IDs, meal types, diet preferences and consecutive-day repetition.
+- Updated the JSON format to use numeric recipe IDs.
+- Retested the application successfully after the prompt improvement.
 
 ## Conclusion
-The application passed the above 10 functional tests.
+The application successfully passed all 14 functional tests. Diet and cuisine selection, weekly meal generation, calorie validation, consecutive-day recipe repetition checks, grocery list generation, and CSV download worked as expected.

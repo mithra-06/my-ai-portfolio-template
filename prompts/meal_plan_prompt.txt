@@ -22,6 +22,10 @@ REQUIREMENTS:
 11. If no valid combination of recipes can satisfy the daily calorie limit, do not invent or force a plan.
 12. Ensure that every selected recipe matches the requested meal type and diet.
 13. If the preferred cuisine has insufficient recipes, use available alternatives only when the application permits it.
+14. Before returning the JSON, verify that all 21 recipe IDs exist in the provided dataset.
+15. Ensure that no recipe ID is repeated within the same day or on consecutive days.
+16. Ensure that the JSON contains exactly 7 day objects, with all three meals and a preparation tip for each day.
+17. Return recipe IDs as numbers, not strings.
 
 OUTPUT FORMAT:
 Return valid JSON only.
