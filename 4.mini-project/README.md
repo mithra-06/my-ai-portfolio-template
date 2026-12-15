@@ -6,6 +6,7 @@ The Weekly Meal Planner & Grocery List is an AI-powered web application develope
 
 The application also generates a combined grocery list from the selected recipes.
 
+https://app-template-kit--44110464-meal.streamlit.app/
 ## 2. Problem Statement
 
 Planning meals for an entire week can be time-consuming. Users need to consider their dietary preferences, calorie requirements, available recipes and grocery quantities.
