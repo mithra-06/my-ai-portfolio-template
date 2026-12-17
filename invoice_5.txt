@@ -1,0 +1,27 @@
+Subject: Invoice INV-1005 – Payment Reminder
+
+Dear Sneha,
+
+Please find your invoice details below.
+
+Company Name: BlueSky Enterprises
+Customer Name: Sneha Reddy
+Invoice Number: INV-1005
+Invoice Date: 12 December 2026
+
+Billing Details:
+Service: IT Consulting
+Quantity: 4 Hours
+Unit Price: ₹1,500
+Subtotal: ₹6,000
+Tax (18%): ₹1,080
+Total Amount: ₹7,080
+
+Payment Status: Pending
+Payment Due Date: 25 December 2026
+
+Please complete the payment by the due date.
+
+Regards,
+Accounts Department
+BlueSky Enterprises

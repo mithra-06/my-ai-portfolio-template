@@ -1,0 +1,26 @@
+Subject: Invoice INV-1001-Payment Request
+
+Dear Mithra,
+
+Please find the invoice details below.
+
+Company Name: BrightTech Solutions Pvt. Ltd.
+Customer Name: Mithra S
+Invoice Number: INV-1001
+Invoice Date: 15 December 2026
+
+Billing Details:
+Service: Website Development
+Quantity: 1
+Unit Price: ₹15,000
+Tax (18%): ₹2,700
+Total Amount: ₹17,700
+
+Payment Status: Pending
+Payment Due Date: 30 December 2026
+
+Kindly complete the payment before the due date.
+
+Regards,
+Billing Department
+BrightTech Solutions Pvt. Ltd.

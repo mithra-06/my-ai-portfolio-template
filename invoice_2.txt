@@ -1,0 +1,27 @@
+Subject: Invoice INV-1002 – Payment Confirmation
+
+Dear Customer,
+
+Please find your invoice details below.
+
+Company Name: GreenLeaf Technologies
+Customer Name: Arun Kumar
+Invoice Number: INV-1002
+Invoice Date: 16 December 2026
+
+Billing Details:
+Service: Software Maintenance
+Quantity: 2
+Unit Price: ₹5,000
+Subtotal: ₹10,000
+Tax (18%): ₹1,800
+Total Amount: ₹11,800
+
+Payment Status: Paid
+Payment Date: 16 December 2026
+
+Thank you for your payment.
+
+Regards,
+Accounts Team
+GreenLeaf Technologies

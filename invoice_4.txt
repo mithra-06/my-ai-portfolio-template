@@ -1,0 +1,27 @@
+Subject: Invoice INV-1004 – New Billing Statement
+
+Dear Customer,
+
+Please review the following invoice.
+
+Company Name: Nova Marketing Solutions
+Customer Name: Rahul Verma
+Invoice Number: INV-1004
+Invoice Date: 17 December 2026
+
+Billing Details:
+Service: Digital Marketing Campaign
+Quantity: 1
+Unit Price: ₹8,000
+Subtotal: ₹8,000
+Tax (18%): ₹1,440
+Total Amount: ₹9,440
+
+Payment Status: Partially Paid
+Amount Paid: ₹4,000
+Balance Due: ₹5,440
+Payment Due Date: 27 December 2026
+
+Regards,
+Billing Team
+Nova Marketing Solutions
