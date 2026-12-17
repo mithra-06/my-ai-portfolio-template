@@ -1,6 +1,7 @@
 
 import os
 import json
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -9,78 +10,119 @@ from groq import Groq
 from dotenv import load_dotenv
 
 
-# ==========================================
+# =====================================================
 # 1. PAGE CONFIGURATION
-# ==========================================
+# =====================================================
 
 st.set_page_config(
-    page_title="AI Invoice Extractor",
+    page_title="AI Invoice Information Extractor",
     page_icon="📄",
     layout="wide"
 )
 
-st.title("AI Invoice Information Extractor")
-st.write(
-    "Extract invoice details from email text using Groq AI."
-)
-
-# ==========================================
-# 2. LOAD API KEY
-# ==========================================
-
 BASE_DIR = Path(__file__).parent
-load_dotenv(BASE_DIR / ".env")
-
-API_KEY = os.getenv("GROQ_API_KEY")
-
-if not API_KEY:
-    st.error("Groq API key not found. Please check your .env file.")
-    st.stop()
-
-client = Groq(api_key=API_KEY)
+INVOICE_DIR = BASE_DIR / "sample_invoices"
+LOG_FILE = BASE_DIR / "log.md"
 
 MODEL_NAME = "openai/gpt-oss-120b"
 
 
-# ==========================================
-# 3. INVOICE EXTRACTION FUNCTION
-# ==========================================
+# =====================================================
+# 2. LOAD API KEY
+# =====================================================
+
+load_dotenv(BASE_DIR / ".env")
+
+api_key = os.getenv("GROQ_API_KEY")
+
+# If the local .env key is unavailable,
+# try reading the key from Streamlit Cloud Secrets.
+
+if not api_key:
+    try:
+        api_key = st.secrets["GROQ_API_KEY"]
+    except Exception:
+        api_key = None
+
+if not api_key:
+    st.error(
+        "Groq API key not found. "
+        "Please configure GROQ_API_KEY in Streamlit Secrets "
+        "or your local .env file."
+    )
+    st.stop()
+
+client = Groq(api_key=api_key)
+
+
+# =====================================================
+# 3. PAGE TITLE AND DESCRIPTION
+# =====================================================
+
+st.title("📄 AI Invoice Information Extractor")
+
+st.write(
+    "Extract important information from invoice documents "
+    "using Artificial Intelligence."
+)
+
+st.caption(
+    "This application uses Groq AI to process invoice text "
+    "and generate structured information."
+)
+
+st.divider()
+
+
+# =====================================================
+# 4. REQUIRED EXTRACTION FIELDS
+# =====================================================
+
+FIELDS = [
+    "company_name",
+    "customer_name",
+    "invoice_number",
+    "invoice_date",
+    "billing_description",
+    "quantity",
+    "unit_price",
+    "subtotal",
+    "tax",
+    "total_amount",
+    "amount_paid",
+    "balance_due",
+    "payment_status",
+    "payment_due_date"
+]
+
+
+# =====================================================
+# 5. AI INVOICE EXTRACTION
+# =====================================================
 
 def extract_invoice_details(invoice_text):
 
     prompt = f"""
-You are an AI invoice information extraction assistant.
+You are an AI Invoice Information Extraction Assistant.
 
-Extract information from the invoice email below.
+Read the invoice content carefully and extract the
+following information.
 
-Return ONLY valid JSON with these fields:
+Return ONLY a valid JSON object.
 
-{{
-    "company_name": "",
-    "customer_name": "",
-    "invoice_number": "",
-    "invoice_date": "",
-    "billing_description": "",
-    "quantity": "",
-    "unit_price": "",
-    "subtotal": "",
-    "tax": "",
-    "total_amount": "",
-    "amount_paid": "",
-    "balance_due": "",
-    "payment_status": "",
-    "payment_due_date": ""
-}}
+Required fields:
+{FIELDS}
 
-RULES:
-1. Extract only information present in the email.
-2. Do not invent missing information.
+Rules:
+1. Extract information only from the given invoice.
+2. Never invent missing information.
 3. If a field is unavailable, return "Not provided".
-4. Preserve the payment status stated in the email.
-5. Return the amount with its currency where available.
-6. Do not include explanations outside JSON.
+4. Preserve the original currency and amount format.
+5. Preserve the payment status stated in the invoice.
+6. Do not calculate or assume missing values.
+7. Return valid JSON without Markdown formatting.
 
-INVOICE EMAIL:
+INVOICE CONTENT:
 {invoice_text}
 """
 
@@ -88,71 +130,92 @@ INVOICE EMAIL:
         model=MODEL_NAME,
         messages=[
             {
+                "role": "system",
+                "content": (
+                    "You extract invoice information accurately. "
+                    "Return only valid JSON."
+                )
+            },
+            {
                 "role": "user",
                 "content": prompt
             }
         ],
-        temperature=0
+        temperature=0.1
     )
 
-    result = response.choices[0].message.content.strip()
+    result = response.choices[0].message.content
 
-    # Remove JSON code fences if present
-    if result.startswith("```"):
-        result = result.replace("```json", "")
-        result = result.replace("```", "").strip()
+    if not result:
+        raise ValueError("The AI returned an empty response.")
 
-    return json.loads(result)
+    # Remove Markdown JSON code fences if present.
+    result = re.sub(
+        r"^```(?:json)?\s*|\s*```$",
+        "",
+        result.strip(),
+        flags=re.IGNORECASE
+    )
+
+    extracted_data = json.loads(result)
+
+    if not isinstance(extracted_data, dict):
+        raise ValueError("The AI response is not a JSON object.")
+
+    # Ensure every required field exists.
+    final_data = {}
+
+    for field in FIELDS:
+        value = extracted_data.get(field, "Not provided")
+
+        if value is None or str(value).strip() == "":
+            value = "Not provided"
+
+        final_data[field] = str(value)
+
+    return final_data
 
 
-# ==========================================
-# 4. READ SAMPLE INVOICE FILES
-# ==========================================
+# =====================================================
+# 6. READ SAMPLE INVOICE FILES
+# =====================================================
 
 def read_sample_invoices():
 
-    invoice_folder = BASE_DIR / "sample_invoices"
-
-    invoice_files = sorted(invoice_folder.glob("*.txt"))
-
     invoices = []
+
+    if not INVOICE_DIR.exists():
+        st.error("The sample_invoices folder was not found.")
+        return invoices
+
+    invoice_files = sorted(INVOICE_DIR.glob("*.txt"))
 
     for file_path in invoice_files:
 
-        with open(file_path, "r", encoding="utf-8") as file:
-            invoice_text = file.read()
+        try:
+            invoice_text = file_path.read_text(
+                encoding="utf-8"
+            )
 
-        invoices.append({
-            "file_name": file_path.name,
-            "invoice_text": invoice_text
-        })
+            if invoice_text.strip():
+                invoices.append({
+                    "file_name": file_path.name,
+                    "content": invoice_text
+                })
+
+        except OSError as error:
+            st.warning(
+                f"Could not read {file_path.name}: {error}"
+            )
 
     return invoices
 
 
-# ==========================================
-# 5. UPDATE LOG FILE
-# ==========================================
+# =====================================================
+# 7. UPDATE MARKDOWN LOG FILE
+# =====================================================
 
 def update_log(results):
-
-    log_path = BASE_DIR / "log.md"
-
-    table = [
-        "| File Name | Company Name | Customer Name | Invoice Number | Total Amount | Payment Status |",
-        "|---|---|---|---|---|---|"
-    ]
-
-    for item in results:
-
-        table.append(
-            f"| {item['File Name']} "
-            f"| {item['Company Name']} "
-            f"| {item['Customer Name']} "
-            f"| {item['Invoice Number']} "
-            f"| {item['Total Amount']} "
-            f"| {item['Payment Status']} |"
-        )
 
     log_content = """# AI Invoice Information Extractor – Log
 
@@ -164,120 +227,236 @@ def update_log(results):
 
 ## Invoice Extraction Results
 
-""" + "\n".join(table) + """
+| File Name | Company Name | Customer Name | Invoice Number | Total Amount | Payment Status |
+|---|---|---|---|---|---|
+"""
 
+    for result in results:
+
+        log_content += (
+            f"| {result['File Name']} "
+            f"| {result['company_name']} "
+            f"| {result['customer_name']} "
+            f"| {result['invoice_number']} "
+            f"| {result['total_amount']} "
+            f"| {result['payment_status']} |\n"
+        )
+
+    log_content += f"""
 ## Testing Status
-- Invoice files processed: """ + str(len(results)) + """
+- Invoice files processed successfully: {len(results)}
 - Extraction completed successfully.
 """
 
-    log_path.write_text(log_content, encoding="utf-8")
+    LOG_FILE.write_text(
+        log_content,
+        encoding="utf-8"
+    )
 
 
-# ==========================================
-# 6. STREAMLIT USER INTERFACE
-# ==========================================
+# =====================================================
+# 8. DISPLAY SAMPLE INVOICES
+# =====================================================
 
-st.subheader("Invoice Files")
+invoices = read_sample_invoices()
 
-sample_invoices = read_sample_invoices()
+st.subheader("Sample Invoice Documents")
 
-if not sample_invoices:
-    st.warning("No invoice files found in the sample_invoices folder.")
-    st.stop()
+if invoices:
 
-st.write(f"Found {len(sample_invoices)} sample invoice files.")
+    st.success(
+        f"{len(invoices)} invoice files found successfully."
+    )
 
-for invoice in sample_invoices:
-    with st.expander(invoice["file_name"]):
-        st.text(invoice["invoice_text"])
+    for invoice in invoices:
+
+        with st.expander(invoice["file_name"]):
+
+            st.text(invoice["content"])
+
+else:
+    st.warning(
+        "No invoice files found. "
+        "Add .txt files to the sample_invoices folder."
+    )
 
 
-# ==========================================
-# 7. GENERATE EXTRACTION RESULTS
-# ==========================================
+# =====================================================
+# 9. EXTRACT INVOICE INFORMATION
+# =====================================================
 
-if st.button("Extract Invoice Information", type="primary"):
+st.divider()
 
-    extracted_results = []
+st.subheader("Invoice Information Extraction")
 
-    progress = st.progress(0)
-    status = st.empty()
+if st.button(
+    "Extract Invoice Information",
+    type="primary",
+    disabled=not invoices
+):
 
-    for index, invoice in enumerate(sample_invoices):
+    results = []
+    errors = []
 
-        status.write(
-            f"Processing {invoice['file_name']}..."
+    progress_bar = st.progress(0)
+
+    status_text = st.empty()
+
+    for index, invoice in enumerate(invoices):
+
+        file_name = invoice["file_name"]
+
+        status_text.info(
+            f"Processing {file_name}..."
         )
 
         try:
 
-            details = extract_invoice_details(
-                invoice["invoice_text"]
+            extracted_data = extract_invoice_details(
+                invoice["content"]
             )
 
-            extracted_results.append({
-                "File Name": invoice["file_name"],
-                "Company Name": details.get("company_name", "Not provided"),
-                "Customer Name": details.get("customer_name", "Not provided"),
-                "Invoice Number": details.get("invoice_number", "Not provided"),
-                "Invoice Date": details.get("invoice_date", "Not provided"),
-                "Billing Description": details.get("billing_description", "Not provided"),
-                "Quantity": details.get("quantity", "Not provided"),
-                "Unit Price": details.get("unit_price", "Not provided"),
-                "Subtotal": details.get("subtotal", "Not provided"),
-                "Tax": details.get("tax", "Not provided"),
-                "Total Amount": details.get("total_amount", "Not provided"),
-                "Amount Paid": details.get("amount_paid", "Not provided"),
-                "Balance Due": details.get("balance_due", "Not provided"),
-                "Payment Status": details.get("payment_status", "Not provided"),
-                "Payment Due Date": details.get("payment_due_date", "Not provided")
-            })
+            extracted_data["File Name"] = file_name
 
-        except json.JSONDecodeError:
-            st.error(
-                f"Invalid JSON received for {invoice['file_name']}."
-            )
+            results.append(extracted_data)
 
         except Exception as error:
-            st.error(
-                f"Could not process {invoice['file_name']}: {error}"
+
+            errors.append({
+                "file_name": file_name,
+                "error": str(error)
+            })
+
+        progress_bar.progress(
+            (index + 1) / len(invoices)
+        )
+
+    status_text.empty()
+
+    if results:
+
+        st.session_state["invoice_results"] = results
+
+        try:
+            update_log(results)
+
+            st.success(
+                f"Successfully extracted "
+                f"{len(results)} invoice(s)."
             )
 
-        progress.progress((index + 1) / len(sample_invoices))
+            st.info("Extraction results saved to log.md.")
 
-    status.empty()
+        except OSError as error:
 
-    if extracted_results:
+            st.error(
+                f"Could not update log.md: {error}"
+            )
 
-        results_df = pd.DataFrame(extracted_results)
+    if errors:
 
-        st.success(
-            f"Successfully extracted {len(extracted_results)} invoice(s)."
+        st.warning(
+            f"{len(errors)} invoice(s) could not be processed."
         )
 
-        st.subheader("Extracted Invoice Details")
+        for error in errors:
 
-        st.dataframe(
-            results_df,
-            use_container_width=True,
-            hide_index=True
-        )
+            st.error(
+                f"{error['file_name']}: {error['error']}"
+            )
 
-        # Save results as CSV
-        csv_data = results_df.to_csv(index=False).encode("utf-8")
 
-        st.download_button(
-            label="Download Invoice Results CSV",
-            data=csv_data,
-            file_name="invoice_extraction_results.csv",
-            mime="text/csv"
-        )
+# =====================================================
+# 10. DISPLAY EXTRACTION RESULTS
+# =====================================================
 
-        # Update log file
-        update_log(extracted_results)
+if "invoice_results" in st.session_state:
 
-        st.success("Extraction results saved to log.md.")
+    results = st.session_state["invoice_results"]
 
-    else:
-        st.error("No invoice details could be extracted.")
+    st.divider()
+
+    st.subheader("Extracted Invoice Information")
+
+    dataframe = pd.DataFrame(results)
+
+    display_columns = [
+        "File Name",
+        "company_name",
+        "customer_name",
+        "invoice_number",
+        "invoice_date",
+        "billing_description",
+        "quantity",
+        "unit_price",
+        "subtotal",
+        "tax",
+        "total_amount",
+        "amount_paid",
+        "balance_due",
+        "payment_status",
+        "payment_due_date"
+    ]
+
+    dataframe = dataframe[display_columns]
+
+    st.dataframe(
+        dataframe,
+        use_container_width=True,
+        hide_index=True
+    )
+
+    # =================================================
+    # 11. DISPLAY INDIVIDUAL INVOICE DETAILS
+    # =================================================
+
+    st.subheader("Detailed Invoice Results")
+
+    for result in results:
+
+        with st.expander(
+            f"Details: {result['File Name']}"
+        ):
+
+            for field in FIELDS:
+
+                st.write(
+                    f"**{field.replace('_', ' ').title()}:** "
+                    f"{result[field]}"
+                )
+
+    # =================================================
+    # 12. DOWNLOAD CSV
+    # =================================================
+
+    st.divider()
+
+    st.subheader("Download Results")
+
+    csv_data = dataframe.to_csv(
+        index=False
+    ).encode("utf-8-sig")
+
+    st.download_button(
+        label="Download Invoice Results as CSV",
+        data=csv_data,
+        file_name="invoice_extraction_results.csv",
+        mime="text/csv"
+    )
+
+
+# =====================================================
+# 13. FOOTER
+# =====================================================
+
+st.divider()
+
+st.caption(
+    "AI Invoice Information Extractor | "
+    "Powered by Python, Groq AI, Pandas and Streamlit"
+)
+
+st.caption(
+    "Note: AI-extracted information should be checked "
+    "against the original invoice before use."
+)
