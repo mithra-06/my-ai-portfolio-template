@@ -27,5 +27,5 @@ I am a student interested in Artificial Intelligence, Generative AI, and Python-
 | 2 | [1-prompt-templates](1-prompt-templates/) | Five best prompts, before-and-after comparison, and score sheet |
 | 3| [2-ai-coding](2-ai-coding/) | AI-generated code, debugging, and bug fixes |
 | 4 | [3-productivity](3-productivity/) | Summary, professional email, and presentation outline |
-| 5 | [4-mini-project](4-mini-project/) | AI Weekly Meal Planner & Grocery List project |
+| 5 | [4.mini-project](4-mini-project/) | AI Weekly Meal Planner & Grocery List project |
 | 5 | [5-reflection.md](5-reflection.md) | What AI did well, where it failed, and what I will do differently |
