@@ -166,7 +166,7 @@ The application is deployed using Streamlit Community Cloud.
 
 Live App Link:
 
-https://app-template-kit--44110464-dhumx5awvcdnedqjatfzny.streamlit.app/
+https://app-template-kit--44110464-meal.streamlit.app/
 
 ## 13. Future Enhancements
 
