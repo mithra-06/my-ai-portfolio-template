@@ -9,6 +9,8 @@ The application reads invoice text files, processes their contents using the Gro
 
 The extracted information is displayed in an interactive Streamlit web application. The results are also saved automatically in a Markdown log file and can be downloaded as a CSV file for further analysis.
 
+APP LINK: https://invoiceextractions.streamlit.app/
+
 ## 2. Objectives
 
 - Automate the extraction of information from invoice documents.
@@ -208,6 +210,7 @@ Deployment requirements:
 5. Deploy the application.
 
 The API key must be stored securely using Streamlit Secrets and must not be committed to GitHub.
+https://invoiceextractions.streamlit.app/
 
 ## 11. Future Enhancements
 
