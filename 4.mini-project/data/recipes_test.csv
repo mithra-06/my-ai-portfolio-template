@@ -1,0 +1,101 @@
+recipe_id,recipe_name,meal_type,diet,calories,ingredients,prep_minutes,cuisine
+1,Idli,Breakfast,Veg,300,,20,South Indian
+2,Lemon Rice,Lunch,Veg,513,rice:120:g;lemon:20:g;peanuts:15:g;mustard_seeds:3:g;curry_leaves:5:g;oil:5:ml;spices:5:g,23,South Indian
+3,Ragi Dosa,Dinner,Veg,476,ragi_flour:80:g;urad_dal:20:g;onion:30:g;oil:5:ml;spices:5:g,26,South Indian
+4,Vegetable Poha,Breakfast,Veg,313,poha:80:g;peanuts:15:g;carrot:30:g;peas:30:g;onion:25:g;oil:5:ml;spices:5:g,23,Indian
+5,Rajma Rice,Lunch,Veg,526,rice:120:g;rajma:80:g;tomato:40:g;onion:30:g;ginger:5:g;oil:5:ml;spices:5:g,26,Indian
+6,Paneer Vegetable Roti,Dinner,Veg,489,wheat_flour:80:g;paneer:80:g;carrot:30:g;beans:30:g;onion:30:g;oil:5:ml;spices:5:g,29,Indian
+7,Vegetable Toast,Breakfast,Veg,326,bread:80:g;potato:50:g;tomato:30:g;onion:20:g;cheese:20:g;butter:5:g,26,Continental
+8,Paneer Rice Bowl,Lunch,Veg,539,rice:120:g;paneer:80:g;broccoli:40:g;carrot:30:g;bell_pepper:30:g;soy_sauce:5:ml,29,Continental
+9,Stuffed Bell Peppers,Dinner,Veg,502,bell_pepper:100:g;rice:60:g;mozzarella_cheese:30:g;tomato:40:g;onion:25:g;olive_oil:5:ml;spices:5:g,32,Continental
+10,Chana Chaat,Breakfast,Veg,339,chickpeas:80:g;onion:20:g;tomato:30:g;cucumber:30:g;lemon:10:g;chaat_masala:5:g,29,North Indian
+11,Vegetable Pulao,Lunch,Veg,552,rice:120:g;carrot:30:g;peas:30:g;beans:30:g;onion:25:g;ghee:5:g;spices:5:g,32,North Indian
+12,Vegetable Korma,Dinner,Veg,515,mixed_vegetables:120:g;curd:50:g;cashews:15:g;onion:30:g;tomato:40:g;oil:5:ml;spices:5:g,35,North Indian
+13,Vegetable Steamed Buns,Breakfast,Veg,wheat_flour:80:g;cabbage:40:g;carrot:30:g;spring_onion:15:g;soy_sauce:5:ml;yeast:3:g,352,Chinese
+14,Vegetable Spring Roll Bowl,Lunch,Veg,565,cabbage:50:g;carrot:40:g;bell_pepper:30:g;noodles:80:g;soy_sauce:10:ml;sesame_oil:5:ml,35,Chinese
+15,Chinese Vegetable Rice,Dinner,Veg,528,rice:100:g;carrot:30:g;beans:30:g;cabbage:30:g;spring_onion:15:g;soy_sauce:5:ml;oil:5:ml,38,Chinese
+16,Herb Polenta,Breakfast,Veg,365,cornmeal:80:g;milk:100:ml;parmesan_cheese:20:g;butter:5:g;mixed_herbs:5:g,35,Italian
+17,Mushroom Pizza,Lunch,Veg,578,pizza_dough:100:g;mushroom:60:g;mozzarella_cheese:50:g;tomato_sauce:40:g;olive_oil:5:ml,38,Italian
+18,Vegetable Lasagna,Dinner,Veg,450,lasagna_sheets:80:g;ricotta_cheese:50:g;mozzarella_cheese:30:g;tomato_sauce:60:g;zucchini:40:g;olive_oil:5:ml,40,Italian
+19,Vegetable Pancake,Breakfast,Veg,378,wheat_flour:70:g;egg:1:piece;carrot:30:g;spring_onion:20:g;milk:50:ml;oil:5:ml,38,Asian
+20,Teriyaki Paneer Rice,Lunch,Veg,500,rice:120:g;paneer:80:g;broccoli:40:g;carrot:30:g;teriyaki_sauce:15:ml;sesame_seeds:5:g,20,Asian
+21,Tofu Satay Bowl,Dinner,Veg,463,tofu:100:g;rice:80:g;peanut_butter:20:g;cucumber:30:g;carrot:30:g;soy_sauce:5:ml,23,Asian
+22,Chicken Poha,Breakfast,Non-veg,379,poha:80:g;chicken:70:g;onion:25:g;peas:30:g;mustard_seeds:3:g;oil:5:ml;spices:5:g,29,South Indian
+23,Grilled Fish Rice Plate,Lunch,Non-veg,592,rice:120:g;fish:120:g;lemon:10:g;carrot:30:g;beans:30:g;oil:5:ml;spices:5:g,32,South Indian
+24,Prawn Rice Bowl,Dinner,Non-veg,555,rice:100:g;prawns:100:g;onion:25:g;tomato:40:g;bell_pepper:30:g;oil:5:ml;spices:5:g,35,South Indian
+25,Egg Toast,Breakfast,Non-veg,392,bread:80:g;egg:2:piece;tomato:20:g;onion:15:g;butter:5:g;pepper:3:g,32,Indian
+26,Fish Noodles,Lunch,Non-veg,605,noodles:100:g;fish:100:g;carrot:30:g;beans:30:g;spring_onion:15:g;soy_sauce:10:ml,35,Indian
+27,Chicken Soup Noodles,Dinner,Non-veg,568,noodles:80:g;chicken:100:g;carrot:30:g;onion:25:g;ginger:5:g;chicken_stock:150:ml;spices:5:g,38,Indian
+28,Egg Dosa,Breakfast,Non-veg,405,rice_batter:100:g;egg:1:piece;onion:20:g;tomato:20:g;oil:5:ml;spices:5:g,35,Continental
+29,Chicken Sandwich,Lunch,Non-veg,618,bread:100:g;chicken:90:g;lettuce:20:g;tomato:30:g;mayonnaise:15:g;pepper:3:g,38,Continental
+30,Chicken Stir Fry,Dinner,Non-veg,490,chicken:100:g;bell_pepper:40:g;broccoli:40:g;carrot:30:g;soy_sauce:10:ml;oil:5:ml;spices:5:g,20,Continental
+31,Chicken Congee,Breakfast,Non-veg,418,rice:70:g;chicken:80:g;ginger:5:g;spring_onion:15:g;chicken_stock:200:ml;soy_sauce:5:ml,38,North Indian
+32,Chicken Rice Bowl,Lunch,Non-veg,540,rice:120:g;chicken:100:g;carrot:30:g;beans:30:g;onion:25:g;oil:5:ml;spices:5:g,20,North Indian
+33,Fish Stew,Dinner,Non-veg,503,fish:120:g;potato:50:g;tomato:40:g;onion:30:g;coconut_milk:100:ml;oil:5:ml;spices:5:g,23,North Indian
+34,Chicken Omelette,Breakfast,Non-veg,340,egg:2:piece;chicken:50:g;onion:20:g;tomato:20:g;pepper:3:g;oil:5:ml,20,Chinese
+35,Fish Curry Rice,Lunch,Non-veg,553,rice:120:g;fish:100:g;coconut_milk:50:ml;tomato:40:g;onion:30:g;tamarind:10:g;spices:5:g,23,Chinese
+36,Egg Curry Rice,Dinner,Non-veg,516,rice:100:g;egg:2:piece;tomato:40:g;onion:30:g;ginger:5:g;oil:5:ml;spices:5:g,26,Chinese
+37,Egg Sandwich,Breakfast,Non-veg,353,bread:80:g;egg:2:piece;lettuce:20:g;tomato:20:g;mayonnaise:10:g;pepper:3:g,23,Italian
+38,Egg Fried Rice,Lunch,Non-veg,566,rice:120:g;egg:2:piece;carrot:30:g;peas:30:g;spring_onion:15:g;soy_sauce:5:ml;oil:5:ml,26,Italian
+39,Grilled Chicken Plate,Dinner,Non-veg,529,chicken:120:g;potato:80:g;broccoli:40:g;olive_oil:5:ml;lemon:10:g;mixed_herbs:5:g,29,Italian
+40,Chicken Sausage Toast,Breakfast,Non-veg,366,bread:80:g;chicken_sausage:70:g;tomato:20:g;cheese:20:g;butter:5:g,26,Asian
+41,Chicken Biryani,Lunch,Non-veg,579,rice:120:g;chicken:100:g;onion:30:g;curd:30:g;mint:5:g;oil:5:ml;biryani_spices:5:g,29,Asian
+42,Chicken Pasta,Dinner,Non-veg,542,pasta:100:g;chicken:90:g;tomato_sauce:50:g;garlic:5:g;parmesan_cheese:15:g;olive_oil:5:ml,32,Asian
+43,Banana Toast,Breakfast,Vegan,378,bread:80:g;banana:80:g;peanut_butter:15:g;cinnamon:2:g,38,South Indian
+44,Chickpea Rice Bowl,Lunch,Vegan,500,rice:120:g;chickpeas:80:g;cucumber:30:g;tomato:30:g;lemon:10:g;olive_oil:5:ml,20,South Indian
+45,Lentil Soup,Dinner,Vegan,463,red_lentils:80:g;carrot:30:g;tomato:40:g;onion:25:g;garlic:5:g;vegetable_stock:150:ml;spices:5:g,23,South Indian
+46,Vegan Oat Bowl,Breakfast,Vegan,300,oats:60:g;soy_milk:150:ml;banana:50:g;chia_seeds:10:g;almonds:10:g,20,Indian
+47,Lentil Pulao,Lunch,Vegan,513,rice:120:g;moong_dal:60:g;carrot:30:g;peas:30:g;onion:25:g;oil:5:ml;spices:5:g,23,Indian
+48,Chickpea Stew,Dinner,Vegan,476,chickpeas:80:g;tomato:40:g;onion:30:g;spinach:40:g;coconut_milk:50:ml;oil:5:ml;spices:5:g,26,Indian
+49,Tofu Scramble,Breakfast,Vegan,313,tofu:100:g;spinach:30:g;tomato:30:g;onion:20:g;turmeric:3:g;oil:5:ml,23,Continental
+50,Tofu Biryani,Lunch,Vegan,526,rice:120:g;tofu:100:g;onion:30:g;tomato:40:g;mint:5:g;oil:5:ml;biryani_spices:5:g,26,Continental
+51,Vegan Vegetable Pasta,Dinner,Vegan,489,pasta:100:g;zucchini:40:g;tomato:40:g;bell_pepper:30:g;garlic:5:g;olive_oil:5:ml,29,Continental
+52,Fruit Porridge,Breakfast,Vegan,326,oats:60:g;soy_milk:150:ml;apple:40:g;banana:40:g;dates:15:g;cinnamon:2:g,26,North Indian
+53,Bean Rice Bowl,Lunch,Vegan,539,rice:120:g;kidney_beans:80:g;corn:30:g;tomato:30:g;onion:20:g;lime:10:g,29,North Indian
+54,Bean Stir Fry,Dinner,Vegan,502,black_beans:80:g;bell_pepper:40:g;broccoli:40:g;onion:25:g;soy_sauce:5:ml;oil:5:ml,32,North Indian
+55,Peanut Poha,Breakfast,Vegan,339,poha:80:g;peanuts:20:g;onion:25:g;carrot:30:g;mustard_seeds:3:g;oil:5:ml;spices:5:g,29,Chinese
+56,Vegetable Dal Rice,Lunch,Vegan,552,rice:100:g;toor_dal:70:g;carrot:30:g;tomato:40:g;spinach:30:g;oil:5:ml;spices:5:g,32,Chinese
+57,Vegetable Coconut Curry,Dinner,Vegan,515,mixed_vegetables:120:g;coconut_milk:100:ml;onion:30:g;tomato:30:g;ginger:5:g;oil:5:ml;spices:5:g,35,Chinese
+58,Chickpea Pancake,Breakfast,Vegan,352,chickpea_flour:80:g;onion:20:g;tomato:20:g;spinach:20:g;oil:5:ml;spices:5:g,32,Italian
+59,Peanut Noodle Bowl,Lunch,Vegan,565,noodles:100:g;peanut_butter:20:g;carrot:30:g;cabbage:30:g;soy_sauce:10:ml;lime:10:g,35,Italian
+60,Mushroom Rice Bowl,Dinner,Vegan,528,rice:100:g;mushroom:80:g;spinach:30:g;onion:25:g;garlic:5:g;olive_oil:5:ml,38,Italian
+61,Vegan Upma,Breakfast,Vegan,365,semolina:80:g;carrot:30:g;peas:30:g;onion:25:g;cashews:10:g;oil:5:ml;spices:5:g,35,Asian
+62,Chana Salad,Lunch,Vegan,578,chickpeas:80:g;cucumber:40:g;tomato:30:g;onion:20:g;lemon:10:g;parsley:5:g;olive_oil:5:ml,38,Asian
+63,Tofu Vegetable Curry,Dinner,Vegan,450,tofu:100:g;broccoli:40:g;carrot:30:g;bell_pepper:30:g;coconut_milk:50:ml;soy_sauce:5:ml,20,Asian
+64,Paneer Oats Chilla,Breakfast,Veg,280,oats:60:g;paneer:70:g;carrot:40:g;beans:40:g;onion:25:g;oil:5:ml;spices:5:g,15,Indian
+65,Chicken Oats Porridge,Breakfast,Non-veg,295,oats:60:g;chicken:90:g;carrot:40:g;beans:40:g;onion:25:g;oil:5:ml;spices:5:g,20,North Indian
+66,Tofu Italian Breakfast Bowl,Breakfast,Vegan,310,oats:60:g;tofu:90:g;tomato:40:g;spinach:40:g;onion:25:g;olive_oil:5:ml,25,Italian
+67,Paneer Vegetable Rice,Lunch,Veg,525,rice:110:g;paneer:70:g;carrot:40:g;beans:40:g;onion:25:g;oil:5:ml;spices:5:g,30,South Indian
+68,Continental Chicken Rice,Lunch,Non-veg,540,rice:110:g;chicken:90:g;carrot:40:g;beans:40:g;onion:25:g;olive_oil:5:ml;pepper:5:g,35,Continental
+69,Chinese Tofu Fried Rice,Lunch,Vegan,480,rice:110:g;tofu:90:g;carrot:40:g;beans:40:g;spring_onion:25:g;soy_sauce:5:ml;oil:5:ml,40,Chinese
+70,Asian Paneer Noodles,Dinner,Veg,435,noodles:70:g;paneer:70:g;carrot:40:g;beans:40:g;onion:25:g;soy_sauce:5:ml;oil:5:ml,15,Asian
+71,Chicken Roti Roll,Dinner,Non-veg,450,wheat_flour:70:g;chicken:90:g;lettuce:30:g;tomato:30:g;onion:25:g;curd:20:g;spices:5:g,20,Indian
+72,Tofu Roti Wrap,Dinner,Vegan,465,wheat_flour:70:g;tofu:90:g;carrot:40:g;beans:40:g;onion:25:g;oil:5:ml;spices:5:g,25,North Indian
+73,Paneer Italian Oat Pancake,Breakfast,Veg,340,oats:60:g;paneer:70:g;tomato:40:g;spinach:40:g;onion:25:g;olive_oil:5:ml,30,Italian
+74,South Indian Chicken Dosa,Breakfast,Non-veg,280,rice_batter:100:g;chicken:90:g;onion:25:g;tomato:30:g;oil:5:ml;spices:5:g,35,South Indian
+75,Continental Tofu Breakfast Toast,Breakfast,Vegan,295,bread:80:g;tofu:90:g;tomato:40:g;spinach:30:g;olive_oil:5:ml;pepper:3:g,40,Continental
+76,Chinese Paneer Fried Rice,Lunch,Veg,510,rice:110:g;paneer:70:g;carrot:40:g;beans:40:g;spring_onion:25:g;soy_sauce:5:ml;oil:5:ml,15,Chinese
+77,Asian Chicken Rice Bowl,Lunch,Non-veg,525,rice:110:g;chicken:90:g;carrot:40:g;beans:40:g;spring_onion:25:g;soy_sauce:5:ml;oil:5:ml,20,Asian
+78,Indian Tofu Rice Bowl,Lunch,Vegan,540,rice:110:g;tofu:90:g;carrot:40:g;peas:40:g;onion:25:g;tomato:30:g;spices:5:g,25,Indian
+79,North Indian Paneer Roti,Dinner,Veg,420,wheat_flour:70:g;paneer:70:g;carrot:40:g;beans:40:g;onion:25:g;curd:30:g;spices:5:g,30,North Indian
+80,Italian Chicken Pasta,Dinner,Non-veg,435,pasta:70:g;chicken:90:g;tomato_sauce:50:g;garlic:5:g;olive_oil:5:ml;parmesan_cheese:10:g,35,Italian
+81,South Indian Tofu Curry,Dinner,Vegan,450,tofu:90:g;coconut_milk:80:ml;carrot:40:g;beans:40:g;onion:25:g;tomato:30:g;spices:5:g,40,South Indian
+82,Continental Paneer Oat Bowl,Breakfast,Veg,325,oats:60:g;paneer:70:g;spinach:40:g;tomato:30:g;onion:25:g;olive_oil:5:ml,15,Continental
+83,Chinese Chicken Congee,Breakfast,Non-veg,340,rice:60:g;chicken:90:g;ginger:5:g;spring_onion:15:g;chicken_stock:180:ml;soy_sauce:5:ml,20,Chinese
+84,Asian Tofu Oat Bowl,Breakfast,Vegan,280,oats:60:g;tofu:90:g;carrot:40:g;spring_onion:15:g;soy_sauce:5:ml;sesame_oil:5:ml,25,Asian
+85,Indian Paneer Pulao,Lunch,Veg,495,rice:110:g;paneer:70:g;peas:40:g;carrot:40:g;onion:25:g;ghee:5:g;spices:5:g,30,Indian
+86,North Indian Chicken Pulao,Lunch,Non-veg,510,rice:110:g;chicken:90:g;peas:40:g;carrot:40:g;onion:25:g;oil:5:ml;spices:5:g,35,North Indian
+87,Italian Tofu Rice Bowl,Lunch,Vegan,525,rice:110:g;tofu:90:g;zucchini:40:g;tomato:40:g;bell_pepper:25:g;olive_oil:5:ml,40,Italian
+88,South Indian Paneer Chapati,Dinner,Veg,480,wheat_flour:70:g;paneer:70:g;onion:25:g;tomato:30:g;curd:30:g;oil:5:ml;spices:5:g,15,South Indian
+89,Continental Chicken Wrap,Dinner,Non-veg,420,wheat_flour:70:g;chicken:90:g;lettuce:30:g;tomato:30:g;mayonnaise:10:g;pepper:5:g,20,Continental
+90,Chinese Tofu Noodles,Dinner,Vegan,435,noodles:70:g;tofu:90:g;carrot:40:g;beans:40:g;cabbage:30:g;soy_sauce:5:ml;oil:5:ml,25,Chinese
+91,Asian Paneer Oat Pancake,Breakfast,Veg,310,oats:60:g;paneer:70:g;carrot:40:g;spring_onion:15:g;soy_sauce:5:ml;oil:5:ml,30,Asian
+92,Indian Chicken Oat Pancake,Breakfast,Non-veg,325,oats:60:g;chicken:90:g;onion:25:g;tomato:30:g;coriander:5:g;oil:5:ml;spices:5:g,35,Indian
+93,North Indian Tofu Chilla,Breakfast,Vegan,340,chickpea_flour:60:g;tofu:90:g;carrot:40:g;onion:25:g;tomato:30:g;oil:5:ml;spices:5:g,40,North Indian
+94,Italian Paneer Rice Bowl,Lunch,Veg,480,rice:110:g;paneer:70:g;zucchini:40:g;tomato:40:g;bell_pepper:25:g;olive_oil:5:ml,15,Italian
+95,South Indian Chicken Rice,Lunch,Non-veg,495,rice:110:g;chicken:90:g;onion:25:g;tomato:40:g;ginger:5:g;oil:5:ml;spices:5:g,20,South Indian
+96,Continental Tofu Rice Bowl,Lunch,Vegan,510,rice:110:g;tofu:90:g;broccoli:40:g;carrot:40:g;bell_pepper:25:g;olive_oil:5:ml,25,Continental
+97,Chinese Paneer Stir Fry,Dinner,Veg,465,paneer:70:g;carrot:40:g;beans:40:g;bell_pepper:30:g;soy_sauce:5:ml;sesame_oil:5:ml,30,Chinese
+98,Asian Chicken Noodles,Dinner,Non-veg,480,noodles:70:g;chicken:90:g;carrot:40:g;beans:40:g;cabbage:30:g;soy_sauce:5:ml;oil:5:ml,35,Asian
+99,Indian Tofu Roti,Dinner,Vegan,420,wheat_flour:70:g;tofu:90:g;spinach:40:g;onion:25:g;tomato:30:g;oil:5:ml;spices:5:g,40,Indian
+100,North Indian Paneer Oats Chilla,Breakfast,Veg,295,oats:60:g;paneer:70:g;onion:25:g;tomato:30:g;coriander:5:g;oil:5:ml;spices:5:g,15,North Indian
