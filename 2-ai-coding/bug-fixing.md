@@ -72,3 +72,39 @@ The application successfully accessed the Groq API key and was able to run after
 
 ## 9. Honest Conclusion
 This issue helped me understand the difference between local environment variables and cloud deployment secrets. I learned how to configure API keys securely for a deployed Streamlit application.
+
+## 10. Additional Logic Bug Identified
+
+**Issue:** Previous invoice extraction results could remain stored in Streamlit session state when a new extraction attempt started.
+
+**Reason:** The previous results were not cleared before the new extraction process began.
+
+**Fix applied in `file_extract.py`:**
+
+```python
+st.session_state.pop("invoice_results", None)
+```
+
+This line clears the previous results before starting a new extraction attempt.
+
+## 11. Automated Testing
+
+**Test file:** `test_bug_fix.py`
+
+**Testing tool:** pytest
+
+**Test command:**
+
+```bash
+python3 -m pytest -v test_bug_fix.py
+```
+
+**Result: PASSED**
+
+- Tests collected: 1
+- Tests passed: 1
+- Tests failed: 0
+
+The test verified that previously stored invoice results were removed by the clearing operation.
+
+**Note:** This was a unit test of the clearing operation, not a complete test of a failed extraction inside the Streamlit application.
